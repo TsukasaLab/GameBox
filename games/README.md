@@ -1,7 +1,13 @@
-# ゲーム追加
-1. games/ に各ゲームの専用ディレクトリを追加する（例 games/freecell/index.js）。
-2. ES module の `export function mount(root, api) { ... }` で root に描画する。必要ならイベント・タイマーを解除する関数を返す。
-3. api.card(rank, suit) / api.back() は共通カード要素。rank=1〜13、suit=0:♠, 1:♥, 2:♣, 3:♦。api.settings は設定のスナップショット。api.storage.get(key, fallback) / set(key, value) はゲーム別に保存する。
-4. games/catalog.js の該当ゲームを state:'ready', entry:'./games/freecell/index.js' に変更する。
-5. オフライン対応のため sw.js の CORE にゲームのローカル依存ファイルを追加し、CACHE の版を変更する。
-フリーセル実装済み。ゲームの途中保存は各ゲームの storage に分離する。
+# GameBox 0.4.0: ゲーム追加ガイド
+
+1. `games/<id>/index.js` を ES module として追加し、`mount(root, api)` を export。画面を描画し、離脱時のタイマー・イベントを解除する cleanup 関数を返す。ゲーム固有の CSS とエンジンを同じフォルダに置く。
+2. `games/catalog.js` の `id, name, description, category, icon, state:'ready', entry` を登録する。ゲーム固有の状態構造は独立させる。
+3. `api.card(rank,suit)` / `api.back()` は共通カード描画。rank=1–13, suit=0:♠, 1:♥, 2:♣, 3:♦。`api.settings` はアプリ設定、`api.audio.effect(name)` は共通音声。
+4. `api.session.clock(initialSeconds)` は小数秒を保持する共通時計。`sample(active)` で経過を加算、`reset(seconds)` で区間を切り替える。中断・非表示・終了時に必ず同期し、再開時に reset。
+5. `api.storage.get(key, fallback)` / `set(key,value)` はゲーム別。中断データの共通形式は `session={id,started,completed,elapsed,state:{moves,...},...}`。id はゲーム試行ごとに一意。
+6. `api.rewards.track({id,status,at,moves,seconds,score,hints,undos},session)` は履歴と中断盤面を同じ保存単位で更新。status は playing / abandoned。降参は session=null。`api.rewards.complete({id,moves,seconds,score,hints,undos},session)` はクリア記録と GP を一度だけ登録する。戻り値 `persisted` を確認。`api.rewards.isCompleted(id)` で完了済み試行を判定。
+7. `validateSavedValue(key,value)` を export し、インポート時に全ゲーム固有データの妥当性を検証する。旧形式の移行が必要ならゲーム側で対応する。
+8. 確認は `await api.ui.confirm(message)`。画面遷移はアプリ共通の `#home`, `#history/<id>`, `#game/<id>` を使う。ゲーム内でヘッダーやフッターを生成しない。
+9. CSS は `index.html`、すべてのローカル依存は `sw.js` の assets に登録し、各バージョン参照を揃える。
+
+共通機能: ヘッダー・テーマ・カード・BGM・効果音・設定・GP・履歴集計/グラフ・データ管理・中断判定・タイマー・確認ウィンドウ。ゲーム固有の状態遷移と得点ルールは各モジュールで実装する。

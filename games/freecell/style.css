@@ -5,3 +5,16 @@ body[data-screen="game-view"]{height:100dvh;min-height:0;overflow:hidden;display
 .fc-board{position:relative}.fc-hint-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;filter:drop-shadow(0 1px 2px #10223f);opacity:.9}
 
 .fc-found-mark{display:grid;place-items:center;width:100%;height:100%;font:clamp(17px,5vw,34px) Georgia,serif;color:#a0b8d5;opacity:.82;pointer-events:none}.fc-slot.empty.legal-target .fc-found-mark,.fc-slot.empty.hint-target .fc-found-mark{color:#214c39}.fc-dialog:has(.fc-window-head){padding:0;overflow:hidden}.fc-dialog[open]:has(.fc-window-head){display:flex;flex-direction:column}.fc-window-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;border-bottom:1px solid var(--line);padding:9px 14px;height:58px}.fc-window-head h2{font-size:1.15rem;margin:0}.fc-window-head .icon-button{width:40px;min-height:40px;flex:none;margin:0;font-size:25px}.fc-window-content{min-height:0;overflow:auto;padding:12px 15px 16px}.fc-save[hidden]{display:none}.fc-controls button[data-action=surrender]{color:#ffd0c9}.fc-controls button[data-action=pause]{color:var(--text)}
+/* Width is derived from the available table height as well as viewport width. */
+.fc-board{--fc-card-w:34px;align-items:center;container-type:inline-size}
+.fc-top,.fc-columns{width:100%;max-width:calc(var(--fc-card-w)*8 + 52px)}
+.fc-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fc-group-row{grid-template-columns:repeat(4,minmax(0,var(--fc-card-w)));justify-content:center;gap:4px}
+.fc-columns{grid-template-columns:repeat(8,minmax(0,var(--fc-card-w)));justify-content:space-between;gap:4px}
+.fc-slot{width:100%;max-width:var(--fc-card-w);align-self:center}
+.fc-index{font-size:clamp(9px,calc(var(--fc-card-w)*.29),18px)}
+.fc-slot.empty .fc-found-mark{font-size:clamp(12px,calc(var(--fc-card-w)*.55),34px)}
+.fc-col .fc-slot:not(:first-child){margin-top:calc(var(--step) - var(--card-h, 49px))}
+@media(max-height:510px) and (orientation:landscape){
+ body[data-screen="game-view"] .page-bar{height:34px;min-height:34px;flex-basis:34px;margin:2px 0}.fc{gap:2px}.fc-board{display:grid;grid-template-columns:minmax(0,calc(var(--fc-card-w)*4 + 26px)) minmax(0,1fr);gap:10px;align-items:stretch;justify-items:center;padding:5px}.fc-top{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;max-width:none;align-self:start}.fc-top:after{display:none}.fc-columns{height:100%;max-width:calc(var(--fc-card-w)*8 + 64px);align-self:stretch}.fc-group{padding:2px}.fc-status{height:1.7em}.fc-cap{line-height:1.1}.fc-controls button{min-height:30px}.fc-stats span{padding:1px}.fc-save:not([hidden]){display:block}}
+@media(prefers-reduced-motion:no-preference){.fc-slot.just-moved .playing-card{animation:gb-arrive .13s ease-out}@keyframes gb-arrive{from{transform:translateY(-4px);opacity:.72}to{transform:translateY(0);opacity:1}}.fc-result[open]{animation:gb-result .22s ease-out}@keyframes gb-result{from{opacity:.25;transform:scale(.96)}to{opacity:1;transform:scale(1)}}}
