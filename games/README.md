@@ -1,4 +1,4 @@
-# GameBox 0.4.0: ゲーム追加ガイド
+# GameBox 0.4.1: ゲーム追加ガイド
 
 1. `games/<id>/index.js` を ES module として追加し、`mount(root, api)` を export。画面を描画し、離脱時のタイマー・イベントを解除する cleanup 関数を返す。ゲーム固有の CSS とエンジンを同じフォルダに置く。
 2. `games/catalog.js` の `id, name, description, category, icon, state:'ready', entry` を登録する。ゲーム固有の状態構造は独立させる。
