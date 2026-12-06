@@ -15,6 +15,8 @@ export function valid(s){
   if(!s||!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295||!Number.isInteger(s.moves)||s.moves<0||!Array.isArray(s.cols)||s.cols.length!==8||!s.cols.every(Array.isArray)||!Array.isArray(s.cells)||s.cells.length!==4||!Array.isArray(s.found)||s.found.length!==4||!s.found.every(Array.isArray))return false;
   const all=[...s.cols.flat(),...s.cells.filter(c=>c!==null),...s.found.flat()];return all.length===52&&new Set(all).size===52&&all.every(c=>Number.isInteger(c)&&c>=0&&c<52)&&s.found.every(p=>p.every((c,j)=>suit(c)===suit(p[0])&&rank(c)===j+1))&&new Set(s.found.filter(p=>p.length).map(p=>suit(p[0]))).size===s.found.filter(p=>p.length).length;
 }
+// Older versions allowed arbitrary foundation positions. Normalize without losing cards.
+export function normalize(s){if(!valid(s))return s;const out=copy(s);out.found=[[],[],[],[]];for(const pile of s.found)if(pile.length)out.found[suit(pile[0])]=[...pile];return out;}
 export function run(s,a){
   if(!a||!Number.isInteger(a.i))return null;
   if(a.type==='cell'){const c=s.cells[a.i];return c==null?null:[c];}
@@ -26,7 +28,7 @@ export function legal(s,a,b){
   if(!a||!b||!Number.isInteger(b.i)||a.type===b.type&&a.i===b.i)return false;
   const p=run(s,a);if(!p)return false;const c=p[0];
   if(b.type==='cell')return b.i>=0&&b.i<4&&p.length===1&&s.cells[b.i]===null;
-  if(b.type==='found'){const f=s.found[b.i];return !!f&&p.length===1&&rank(c)===f.length+1&&(f.length?suit(f[0])===suit(c):!s.found.some(q=>q.length&&suit(q[0])===suit(c)));}
+  if(b.type==='found'){const f=s.found[b.i];return !!f&&p.length===1&&rank(c)===f.length+1&&b.i===suit(c);}
   if(b.type!=='col'||!s.cols[b.i]||p.length>capacity(s,b))return false;
   const d=s.cols[b.i].at(-1);return d===undefined||rank(d)===rank(c)+1&&red(d)!==red(c);
 }
