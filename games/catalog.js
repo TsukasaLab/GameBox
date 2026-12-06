@@ -3,4 +3,4 @@
 window.GameBoxGames=[
 {id:'freecell',name:'フリーセル',description:'4つの空きマスを使ってカードを整理。',category:'cards',icon:'♠',state:'ready',entry:'./games/freecell/index.js',legacyCompleted:s=>s.state?.found?.flat().length===52},
 {id:'solitaire',name:'ソリティア',description:'カードを順番に並べてすべてそろえよう。',category:'cards',icon:'♥',state:'ready',entry:'./games/solitaire/index.js',legacyCompleted:s=>s.state?.found?.flat().length===52},
-{id:'blocks',name:'落ちものパズル',description:'ブロックを組み合わせて列を消すパズル。',category:'puzzle',icon:'▦',state:'planned'}];
+{id:'blocks',name:'ブロックフォール',description:'ブロックを組み合わせて横一列をそろえよう。',category:'puzzle',icon:'▦',state:'ready',entry:'./games/blocks/index.js',legacyCompleted:s=>s.state?.status!=='playing'}];
