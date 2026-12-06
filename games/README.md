@@ -1,4 +1,4 @@
-# GameBox 0.6.1: ゲーム追加ガイド
+# GameBox 0.6.2: ゲーム追加ガイド
 
 1. `games/<id>/index.js` を ES module として追加し、`mount(root, api)` を export。画面を描画し、離脱時のタイマー・イベントを解除する cleanup 関数を返す。ゲーム固有の CSS とエンジンを同じフォルダに置く。
 2. `games/catalog.js` の `id, name, description, category, icon, state:'ready', entry` を登録する。ゲーム固有の状態構造は独立させる。
@@ -24,3 +24,5 @@
 デザインは `themes/catalog.js` の blockColors / blockTextures / blockFrames / blockBackgrounds に追加し、GP対象は `core/rewards.js` の designs に登録する。IDは他カテゴリと重複させない。
 
 ブロックフォールのモード設定は `state.rules={mode,initial,variable}`、試行記録の `rules` と `lines` にも同じ内容を保持する。旧データは rules 未設定を legacy と扱う。`GameBoxRewards.history(game,mode)` / `stats(game,mode)` はブロックフォールのモードで絞り込み可能。操作設定は共通設定 `blockControl`。
+
+ブロックフォール：接地後の固定猶予と延長回数はゲーム固有の session.lockTiming に保存。時間停止中は消費しない。

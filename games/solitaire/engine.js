@@ -1,5 +1,5 @@
 // Klondike, draw one, unlimited redeals. Cards use the common 0–51 encoding.
-import {rank,suit,red,copy,connectedStart} from '../../core/card-rules.js?v=0.6.1';
+import {rank,suit,red,copy,connectedStart} from '../../core/card-rules.js?v=0.6.2';
 export {rank,suit,red,copy};
 export const won=s=>s.found.every(p=>p.length===13);
 const sequence=p=>p.every((c,i)=>!i||(rank(p[i-1])===rank(c)+1&&red(p[i-1])!==red(c)));

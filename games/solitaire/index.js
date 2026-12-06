@@ -1,8 +1,8 @@
-import {rank,suit,red,copy,deal,valid,won,run,legal,move,autoStep,hint,draw,foundationMoves,normalize,resolveMove,quickMove,selectableSource} from './engine.js?v=0.6.1';
+import {rank,suit,red,copy,deal,valid,won,run,legal,move,autoStep,hint,draw,foundationMoves,normalize,resolveMove,quickMove,selectableSource} from './engine.js?v=0.6.2';
 const names=['スペード','ハート','クラブ','ダイヤ'],marks=['♠','♥','♣','♦'],ranks=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-import * as engine from './engine.js?v=0.6.1';
-import {pickSeed,createGuide} from '../../core/deal-guide.js?v=0.6.1';
-import {verifiedDeals} from './verified-deals.js?v=0.6.1';
+import * as engine from './engine.js?v=0.6.2';
+import {pickSeed,createGuide} from '../../core/deal-guide.js?v=0.6.2';
+import {verifiedDeals} from './verified-deals.js?v=0.6.2';
 const randomSeed=previous=>pickSeed(verifiedDeals,previous);
 const newId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
 const same=(a,b)=>a&&b&&a.type===b.type&&a.i===b.i&&(a.type!=='col'||a.j===b.j);
