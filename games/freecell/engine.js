@@ -1,5 +1,5 @@
 // FreeCell rules, independent of the UI. Cards: suit * 13 + rank - 1.
-import {rank,suit,red,copy} from '../../core/card-rules.js?v=0.5.0';
+import {rank,suit,red,copy} from '../../core/card-rules.js?v=0.5.1';
 export {rank,suit,red,copy};
 export const won=s=>s.found.every(p=>p.length===13);
 export function deal(seed){

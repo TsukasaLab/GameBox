@@ -18,3 +18,8 @@ body[data-screen="game-view"]{height:100dvh;min-height:0;overflow:hidden;display
 @media(max-height:510px) and (orientation:landscape){
  body[data-screen="game-view"] .page-bar{height:34px;min-height:34px;flex-basis:34px;margin:2px 0}.fc{gap:2px}.fc-board{display:grid;grid-template-columns:minmax(0,calc(var(--fc-card-w)*4 + 26px)) minmax(0,1fr);gap:10px;align-items:stretch;justify-items:center;padding:5px}.fc-top{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;max-width:none;align-self:start}.fc-top:after{display:none}.fc-columns{height:100%;max-width:calc(var(--fc-card-w)*8 + 64px);align-self:stretch}.fc-group{padding:2px}.fc-status{height:1.7em}.fc-cap{line-height:1.1}.fc-controls button{min-height:30px}.fc-stats span{padding:1px}.fc-save:not([hidden]){display:block}}
 @media(prefers-reduced-motion:no-preference){.fc-slot.just-moved .playing-card{animation:gb-arrive .13s ease-out}@keyframes gb-arrive{from{transform:translateY(-4px);opacity:.72}to{transform:translateY(0);opacity:1}}.fc-result[open]{animation:gb-result .22s ease-out}@keyframes gb-result{from{opacity:.25;transform:scale(.96)}to{opacity:1;transform:scale(1)}}}
+
+/* Shared seven-button controls: two rows on portrait, one on short landscape. */
+.fc-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fc-controls button[data-action=help]{grid-column:span 2}
+@media(max-height:510px) and (orientation:landscape){.fc-controls{grid-template-columns:repeat(7,minmax(0,1fr))}.fc-controls button[data-action=help]{grid-column:auto;font-size:clamp(10px,1.7vw,15px)}}

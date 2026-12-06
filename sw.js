@@ -1,4 +1,4 @@
-const VERSION='0.5.0',CACHE='gamebox-shell-v'+VERSION;
+const VERSION='0.5.1',CACHE='gamebox-shell-v'+VERSION;
 const assets=['style.css','themes/catalog.js','cards/renderer.js','games/catalog.js','core/storage.js','core/rewards.js','core/audio.js','core/session.js','core/card-rules.js','core/ui.js','core/app.js','games/freecell/index.js','games/freecell/engine.js','games/freecell/style.css','games/solitaire/index.js','games/solitaire/engine.js','games/solitaire/style.css'];
 const CORE=['./','./index.html','./manifest.webmanifest?v='+VERSION,'./icon.png?v='+VERSION,'./icon512.png?v='+VERSION,'./icon180.png?v='+VERSION,'./icon-maskable-512.png?v='+VERSION,'./gamebox-icon.svg?v='+VERSION,...assets.map(p=>'./'+p+'?v='+VERSION)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));
