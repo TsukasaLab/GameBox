@@ -4,4 +4,4 @@
 3. api.card(rank, suit) / api.back() は共通カード要素。rank=1〜13、suit=0:♠, 1:♥, 2:♣, 3:♦。api.settings は設定のスナップショット。api.storage.get(key, fallback) / set(key, value) はゲーム別に保存する。
 4. games/catalog.js の該当ゲームを state:'ready', entry:'./games/freecell/index.js' に変更する。
 5. オフライン対応のため sw.js の CORE にゲームのローカル依存ファイルを追加し、CACHE の版を変更する。
-現在はゲーム未実装。プレイ記録・前回の続きはゲーム実装時に接続する。
+フリーセル実装済み。ゲームの途中保存は各ゲームの storage に分離する。
