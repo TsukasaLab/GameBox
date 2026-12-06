@@ -1,5 +1,5 @@
 // Klondike, draw one, unlimited redeals. Cards use the common 0–51 encoding.
-import {rank,suit,red,copy} from '../../core/card-rules.js?v=0.5.1';
+import {rank,suit,red,copy,connectedStart} from '../../core/card-rules.js?v=0.5.2';
 export {rank,suit,red,copy};
 export const won=s=>s.found.every(p=>p.length===13);
 const sequence=p=>p.every((c,i)=>!i||(rank(p[i-1])===rank(c)+1&&red(p[i-1])!==red(c)));
@@ -10,8 +10,13 @@ export function run(s,a){if(!a||!Number.isInteger(a.i))return null;if(a.type==='
 export function legal(s,a,b){if(!a||!b||!Number.isInteger(b.i)||a.type===b.type&&a.i===b.i)return false;const p=run(s,a);if(!p)return false;const c=p[0];if(b.type==='found')return a.type!=='found'&&p.length===1&&b.i===suit(c)&&rank(c)===s.found[b.i].length+1;if(b.type!=='col'||!s.cols[b.i])return false;const d=s.cols[b.i].at(-1);return d===undefined?rank(c)===13:rank(d)===rank(c)+1&&red(d)!==red(c);}
 export function move(s,a,b){if(!legal(s,a,b))return false;const p=run(s,a);if(a.type==='col'){s.cols[a.i].splice(a.j);if(s.hidden[a.i]&&s.hidden[a.i]===s.cols[a.i].length)s.hidden[a.i]--;}else if(a.type==='waste')s.waste.pop();else s.found[a.i].pop();if(b.type==='found')s.found[b.i].push(p[0]);else s.cols[b.i].push(...p);s.moves++;return true;}
 export function draw(s){if(s.stock.length)s.waste.push(s.stock.pop());else if(s.waste.length){s.stock=s.waste.slice().reverse();s.waste=[];}else return false;s.moves++;return true;}
-export function resolveMove(s,a,b){const p=run(s,a);if(!p||!b)return null;if(legal(s,a,b))return {a,b,count:p.length};if(a.type==='col')for(let j=a.j+1;j<s.cols[a.i].length;j++){const from={type:'col',i:a.i,j};if(legal(s,from,b))return {a:from,b,count:s.cols[a.i].length-j};}return null;}
-export function selectableSource(s,a){return run(s,a)?a:null;}
+export function resolveMove(s,a,b){a=selectableSource(s,a);const p=run(s,a);if(!p||!b)return null;if(legal(s,a,b))return {a,b,count:p.length};if(a.type==='col')for(let j=a.j+1;j<s.cols[a.i].length;j++){const from={type:'col',i:a.i,j};if(legal(s,from,b))return {a:from,b,count:s.cols[a.i].length-j};}return null;}
+export function selectableSource(s,a){
+  if(a?.type!=='col')return run(s,a)?a:null;
+  const p=s.cols[a.i], floor=s.hidden[a.i];
+  if(!p||!Number.isInteger(a.j)||a.j<floor||a.j>=p.length)return null;
+  return {type:'col',i:a.i,j:connectedStart(p,floor)};
+}
 export function sources(s){return [...s.cols.flatMap((p,i)=>p.map((_,j)=>({type:'col',i,j})).filter(a=>run(s,a))),...(s.waste.length?[{type:'waste',i:0}]:[])];}
 export function destinations(s){return [...s.found.map((_,i)=>({type:'found',i})),...s.cols.map((_,i)=>({type:'col',i}))];}
 export function foundationMoves(s){return sources(s).flatMap(a=>s.found.map((_,i)=>({a,b:{type:'found',i}})).filter(({a,b})=>legal(s,a,b)));}

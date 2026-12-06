@@ -1,5 +1,5 @@
 // FreeCell rules, independent of the UI. Cards: suit * 13 + rank - 1.
-import {rank,suit,red,copy} from '../../core/card-rules.js?v=0.5.1';
+import {rank,suit,red,copy,connectedStart} from '../../core/card-rules.js?v=0.5.2';
 export {rank,suit,red,copy};
 export const won=s=>s.found.every(p=>p.length===13);
 export function deal(seed){
@@ -41,6 +41,7 @@ export function hint(s){let candidates=[];for(const a of sources(s)){const p=run
 
 // Resolve the largest legal exposed suffix of the chosen run. Core rules stay strict.
 export function resolveMove(s,a,b){
+  a=selectableSource(s,a);
   const p=run(s,a);if(!p||!b||a.type===b.type&&a.i===b.i)return null;
   if(legal(s,a,b))return {a,b,count:p.length};
   if(a.type!=='col')return null;
@@ -51,5 +52,11 @@ export function resolveMove(s,a,b){
 // Double tap: exposed single card to its foundation first, then first empty free cell.
 export function quickMove(s,a){const p=run(s,a);if(!p||p.length!==1)return null;const f={type:'found',i:suit(p[0])};if(legal(s,a,f))return {a,b:f,count:1};if(a.type==='col')for(let i=0;i<s.cells.length;i++){const b={type:'cell',i};if(legal(s,a,b))return {a,b,count:1};}return null;}
 
-// A tap higher in a non-movable pile selects its longest movable exposed suffix.
-export function selectableSource(s,a){if(run(s,a))return a;if(a?.type==='col'&&Number.isInteger(a.j)&&s.cols[a.i])for(let j=a.j+1;j<s.cols[a.i].length;j++){const from={type:'col',i:a.i,j};if(run(s,from))return from;}return null;}
+// Any tapped card in a nonempty column selects its entire movable connected tail.
+// A tap above that tail also selects it as a forgiving fallback.
+export function selectableSource(s,a){
+  if(a?.type!=='col')return run(s,a)?a:null;
+  const p=s.cols[a.i];
+  if(!p||!Number.isInteger(a.j)||a.j<0||a.j>=p.length)return null;
+  return {type:'col',i:a.i,j:connectedStart(p)};
+}
