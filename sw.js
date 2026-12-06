@@ -1,6 +1,6 @@
-const VERSION='0.3.5',CACHE='gamebox-shell-v'+VERSION;
+const VERSION='0.3.6',CACHE='gamebox-shell-v'+VERSION;
 const assets=['style.css','themes/catalog.js','cards/renderer.js','games/catalog.js','core/storage.js','core/rewards.js','core/app.js','games/freecell/index.js','games/freecell/engine.js','games/freecell/style.css'];
-const CORE=['./','./index.html','./manifest.webmanifest?v='+VERSION,'./icon.png?v='+VERSION,'./icon512.png?v='+VERSION,'./icon180.png?v='+VERSION,...assets.map(p=>'./'+p+'?v='+VERSION)];
+const CORE=['./','./index.html','./manifest.webmanifest?v='+VERSION,'./icon.png?v='+VERSION,'./icon512.png?v='+VERSION,'./icon180.png?v='+VERSION,'./icon-maskable-512.png?v='+VERSION,'./gamebox-icon.svg?v='+VERSION,...assets.map(p=>'./'+p+'?v='+VERSION)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
