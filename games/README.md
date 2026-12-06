@@ -1,4 +1,4 @@
-# GameBox 0.4.1: ゲーム追加ガイド
+# GameBox 0.5.0: ゲーム追加ガイド
 
 1. `games/<id>/index.js` を ES module として追加し、`mount(root, api)` を export。画面を描画し、離脱時のタイマー・イベントを解除する cleanup 関数を返す。ゲーム固有の CSS とエンジンを同じフォルダに置く。
 2. `games/catalog.js` の `id, name, description, category, icon, state:'ready', entry` を登録する。ゲーム固有の状態構造は独立させる。
@@ -11,3 +11,5 @@
 9. CSS は `index.html`、すべてのローカル依存は `sw.js` の assets に登録し、各バージョン参照を揃える。
 
 共通機能: ヘッダー・テーマ・カード・BGM・効果音・設定・GP・履歴集計/グラフ・データ管理・中断判定・タイマー・確認ウィンドウ。ゲーム固有の状態遷移と得点ルールは各モジュールで実装する。
+
+ソリティア: `games/solitaire/`。共通カードスタイル `games/freecell/style.css` を使用し、7列と山札の配置だけ個別CSSで上書きする。`core/card-rules.js` は共通カード番号・複製関数。

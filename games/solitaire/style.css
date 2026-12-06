@@ -1,0 +1,10 @@
+/* Use the same card/table/control components as FreeCell. Only the tableau geometry differs. */
+.klondike .fc-top,.klondike .fc-columns{max-width:calc(var(--fc-card-w)*7 + 52px)}
+.klondike .fc-top{grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:10px}
+.klondike .fc-top:after{left:43%}
+.klondike .kl-draw .fc-group-row{grid-template-columns:repeat(2,minmax(0,var(--fc-card-w)));justify-content:space-around}
+.klondike .fc-columns{grid-template-columns:repeat(7,minmax(0,var(--fc-card-w)))}
+.klondike .kl-stock-count{position:absolute;bottom:3px;right:3px;font-size:clamp(9px,2.5vw,13px);font-weight:700;background:#142747e6;color:#fff4d9;border-radius:5px;padding:1px 4px;pointer-events:none}
+.klondike .kl-stock .playing-card,.klondike .kl-hidden .playing-card{width:100%;height:100%;max-width:none}
+.klondike .kl-stock.hint-source{box-shadow:0 0 0 3px #ffae77}
+@media(max-height:510px) and (orientation:landscape){.klondike .fc-top{max-width:none}.klondike .fc-columns{max-width:calc(var(--fc-card-w)*7 + 64px)}.klondike .fc-board{grid-template-columns:minmax(0,calc(var(--fc-card-w)*4 + 26px)) minmax(0,1fr)}}

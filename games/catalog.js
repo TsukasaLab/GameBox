@@ -2,5 +2,5 @@
  * モジュールは mount(root, api) を export。必要なら後片付け関数を返す。 */
 window.GameBoxGames=[
 {id:'freecell',name:'フリーセル',description:'4つの空きマスを使ってカードを整理。',category:'cards',icon:'♠',state:'ready',entry:'./games/freecell/index.js',legacyCompleted:s=>s.state?.found?.flat().length===52},
-{id:'solitaire',name:'ソリティア',description:'カードを順番に並べてすべてそろえよう。',category:'cards',icon:'♥',state:'planned'},
+{id:'solitaire',name:'ソリティア',description:'カードを順番に並べてすべてそろえよう。',category:'cards',icon:'♥',state:'ready',entry:'./games/solitaire/index.js',legacyCompleted:s=>s.state?.found?.flat().length===52},
 {id:'blocks',name:'落ちものパズル',description:'ブロックを組み合わせて列を消すパズル。',category:'puzzle',icon:'▦',state:'planned'}];

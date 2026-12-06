@@ -1,4 +1,4 @@
-import {rank,suit,red,copy,deal,valid,won,run,legal,move,autoStep,hint,capacity,foundationMoves,normalize,resolveMove,quickMove,selectableSource} from './engine.js?v=0.4.1';
+import {rank,suit,red,copy,deal,valid,won,run,legal,move,autoStep,hint,capacity,foundationMoves,normalize,resolveMove,quickMove,selectableSource} from './engine.js?v=0.5.0';
 const names=['スペード','ハート','クラブ','ダイヤ'],marks=['♠','♥','♣','♦'],ranks=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const randomSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const newId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');

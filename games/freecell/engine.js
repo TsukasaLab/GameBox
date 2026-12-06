@@ -1,8 +1,6 @@
 // FreeCell rules, independent of the UI. Cards: suit * 13 + rank - 1.
-export const rank=c=>c%13+1;
-export const suit=c=>Math.floor(c/13);
-export const red=c=>suit(c)%2;
-export const copy=s=>JSON.parse(JSON.stringify(s));
+import {rank,suit,red,copy} from '../../core/card-rules.js?v=0.5.0';
+export {rank,suit,red,copy};
 export const won=s=>s.found.every(p=>p.length===13);
 export function deal(seed){
   let n=seed>>>0; const deck=Array.from({length:52},(_,i)=>i);
