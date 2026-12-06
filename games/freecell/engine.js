@@ -40,3 +40,15 @@ export function destinations(s){return [...s.found.map((_,i)=>({type:'found',i})
 export function foundationMoves(s){return sources(s).flatMap(a=>s.found.map((_,i)=>({a,b:{type:'found',i}})).filter(({a,b})=>legal(s,a,b)));}
 export function autoStep(s){const m=foundationMoves(s).find(({a})=>safe(s,run(s,a)[0]));return m?move(s,m.a,m.b):false;}
 export function hint(s){let candidates=[];for(const a of sources(s)){const p=run(s,a),c=p[0];for(const b of destinations(s)){if(!legal(s,a,b))continue;let score=b.type==='found'?(safe(s,c)?100:45):b.type==='col'?(s.cols[b.i].length?60:30):10;if(a.type==='cell')score+=15;if(a.type==='col'&&a.j===0)score+=12;if(b.type==='col'&&!s.cols[b.i].length&&a.type==='col'&&a.j===0)score-=45;score+=Math.min(10,p.length);candidates.push({a,b,score});}}return candidates.sort((x,y)=>y.score-x.score)[0]||null;}
+
+// Resolve the largest legal exposed suffix of the chosen run. Core rules stay strict.
+export function resolveMove(s,a,b){
+  const p=run(s,a);if(!p||!b||a.type===b.type&&a.i===b.i)return null;
+  if(legal(s,a,b))return {a,b,count:p.length};
+  if(a.type!=='col')return null;
+  for(let j=a.j+1;j<s.cols[a.i].length;j++){
+    const from={type:'col',i:a.i,j};if(legal(s,from,b))return {a:from,b,count:s.cols[a.i].length-j};
+  }return null;
+}
+// Double tap: exposed single card to its foundation first, then first empty free cell.
+export function quickMove(s,a){const p=run(s,a);if(!p||p.length!==1)return null;const f={type:'found',i:suit(p[0])};if(legal(s,a,f))return {a,b:f,count:1};if(a.type==='col')for(let i=0;i<s.cells.length;i++){const b={type:'cell',i};if(legal(s,a,b))return {a,b,count:1};}return null;}
